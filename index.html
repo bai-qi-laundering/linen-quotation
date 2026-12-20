@@ -139,15 +139,17 @@ label.f input,label.f select,label.f textarea{
 .qtable thead th{
   background:var(--thead);font-weight:700;
   border-top:2.2px solid var(--navy);border-bottom:2.2px solid var(--navy);
-  height:6.2mm;font-size:8.2pt
+  height:6.2mm;font-size:8pt;padding:0 .7mm;overflow:visible;white-space:nowrap
 }
+.qtable thead th.price{font-size:7.5pt;letter-spacing:0;padding:0 .5mm}
 .qtable .name{text-align:center;white-space:normal;line-height:1.15}
 .qtable .idx{background:#f7f8f9;width:9mm}
 .qtable .unit{width:10mm}
 .qtable .price{width:16mm}
 .qtable.wide .price{width:18mm}
 .qtable.compact th,.qtable.compact td{height:4.15mm;font-size:7.4pt}
-.qtable.compact thead th{height:5.2mm}
+.qtable.compact thead th{height:5.4mm;font-size:7.3pt}
+.qtable.compact thead th.price{font-size:7pt}
 .paper.wide-mode .q-title{padding:1.6mm 0 1.3mm;margin-top:1.8mm}
 .paper.wide-mode .info{margin-top:1.8mm}
 .paper.wide-mode .info th,.paper.wide-mode .info td{height:4.8mm;font-size:8pt}
@@ -527,9 +529,14 @@ function itemRow(item, idx, cols){
 }
 function tableHtml(rows, startIdx, cols, compact){
   const body = rows.map((item, i) => itemRow(item, item ? startIdx + i : '', cols)).join('');
-  const priceW = Math.max(8, Math.min(15, Math.floor(46 / Math.max(cols.length, 1))));
+  const split = !useWide(state);
+  const idxW = split ? 8 : 6;
+  const unitW = split ? 8 : 6;
+  const priceW = split
+    ? (cols.length === 1 ? 24 : 17)
+    : (cols.length >= 5 ? 11.5 : cols.length === 4 ? 12.5 : 13);
   return `<table class="qtable${compact?' compact':''}${useWide(state)?' wide':''}">
-    <colgroup><col style="width:8%"><col><col style="width:9%">${cols.map(()=>`<col style="width:${priceW}%">`).join('')}</colgroup>
+    <colgroup><col style="width:${idxW}%"><col><col style="width:${unitW}%">${cols.map(()=>`<col style="width:${priceW}%">`).join('')}</colgroup>
     <thead><tr><th class="idx">項次</th><th>品名 / 服務項目</th><th class="unit">單位</th>${priceHead(cols)}</tr></thead>
     <tbody>${body}</tbody>
   </table>`;
@@ -866,6 +873,21 @@ function runSelfTest(){
   check('qr embedded', !!paper.querySelector('.qr') && paper.querySelector('.qr').src.startsWith('data:image/png'));
   check('32 items', state.items.length === 32, state.items.length);
   check('item names visible', [...$('paper').querySelectorAll('.name')].some(td => td.textContent.includes('西裝外套')), true);
+  const priceHeads = [...$('paper').querySelectorAll('thead th.price')];
+  const headerFit = priceHeads.map(th => {
+    const range = document.createRange();
+    range.selectNodeContents(th);
+    const text = range.getBoundingClientRect();
+    const cell = th.getBoundingClientRect();
+    return {
+      text: th.textContent,
+      left: +(text.left - cell.left).toFixed(1),
+      right: +(cell.right - text.right).toFixed(1),
+      textW: +text.width.toFixed(1),
+      cellW: +cell.width.toFixed(1)
+    };
+  });
+  check('price headers fully visible', headerFit.length > 0 && headerFit.every(h => h.left >= 3 && h.right >= 3 && h.textW < h.cellW), headerFit);
   const paperEl = $('paper');
   check('paper fits A4 height', paperEl.scrollHeight <= paperEl.clientHeight + 2, {scroll: paperEl.scrollHeight, client: paperEl.clientHeight});
   const terms = paperEl.querySelector('.terms');
