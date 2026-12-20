@@ -34,16 +34,17 @@ button{cursor:pointer}
   position:sticky;top:0;z-index:20;
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;
   padding:12px 18px;background:#173447;color:#fff;
-  box-shadow:0 2px 10px rgba(0,0,0,.18)
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+  overflow:visible
 }
-.brand{display:flex;flex-direction:column;min-width:220px;gap:2px}
+.brand{display:flex;flex-direction:column;min-width:220px;gap:2px;flex:1 1 240px}
 .brand strong{font-size:21px;font-weight:700;letter-spacing:.04em;line-height:1.25}
 .brand span{font-size:13.5px;opacity:.88;line-height:1.35}
-.seg{display:flex;background:#0f2433;border-radius:999px;padding:4px}
-.seg button{border:0;background:transparent;color:#c9d7e2;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:700}
+.seg{display:flex;background:#0f2433;border-radius:999px;padding:4px;flex-wrap:wrap;max-width:100%}
+.seg button{border:0;background:transparent;color:#c9d7e2;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap;flex:0 0 auto}
 .seg button.on{background:#fff;color:#173447;font-weight:700}
-.top-actions{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
-.btn{border:1px solid transparent;border-radius:10px;padding:10px 16px;background:#fff;color:#173447;font-size:15px;font-weight:700;line-height:1.3}
+.top-actions{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap;max-width:100%;flex:0 1 auto}
+.btn{border:1px solid transparent;border-radius:10px;padding:10px 16px;background:#fff;color:#173447;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;flex:0 0 auto}
 .btn:hover{filter:brightness(.97)}
 .btn.primary{background:#f4c56a;color:#3b2a08;font-weight:700}
 .btn.ghost{background:transparent;border-color:#7f97a8;color:#fff}
@@ -52,7 +53,7 @@ button{cursor:pointer}
 .mobile-tabs{display:none;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #d5dee6}
 .mobile-tabs button{flex:1;border:1px solid #c5d2dc;background:#f6f9fb;border-radius:10px;padding:10px 14px;min-height:46px;font-size:16px;font-weight:700}
 .mobile-tabs button.on{background:#173447;color:#fff;border-color:#173447}
-.workspace{flex:1;display:grid;grid-template-columns:minmax(520px,640px) 1fr;min-height:0}
+.workspace{flex:1;display:grid;grid-template-columns:minmax(600px,1fr) minmax(620px,1fr);min-height:0}
 .panel{
   background:var(--panel);border-right:1px solid #d5dee6;
   overflow:auto;padding:16px 16px 32px
@@ -109,17 +110,43 @@ label.f input,label.f select,label.f textarea{
   flex:1;min-width:180px;border:1px solid #c9d5df;border-radius:8px;
   padding:10px 12px;font-size:16px;min-height:43px;color:#1e293b
 }
-.editor{overflow:auto;max-height:min(62vh,640px);border:1px solid #e1e8ee;border-radius:8px}
-.editor table{width:100%;border-collapse:collapse;font-size:15px}
-.editor th{position:sticky;top:0;background:#eef3f7;text-align:left;padding:10px 8px;white-space:nowrap;font-size:15px;font-weight:700;color:#1e293b}
-.editor td{padding:7px 5px;border-top:1px solid #edf1f4;vertical-align:middle;font-size:15px;color:#1e293b}
-.editor input,.editor select{
-  width:100%;border:1px solid #d0dbe3;border-radius:6px;padding:8px 8px;
-  font-size:15.5px;min-height:40px;color:#1e293b;background:#fff
+.editor{
+  display:flex;flex-direction:column;gap:12px;
+  max-height:none;overflow:visible;
+  padding:2px 0 4px
 }
-.editor .num{text-align:right;font-variant-numeric:tabular-nums;color:#334155;font-size:15px}
-.editor .moves{white-space:nowrap}
-.editor .moves button{border:1px solid #cfd8e0;background:#fff;border-radius:6px;padding:6px 8px;font-size:15px;min-width:32px;min-height:36px}
+.item-card{
+  border:1px solid #d5dee6;border-radius:12px;background:#fff;
+  padding:12px 14px;display:flex;flex-direction:column;gap:12px
+}
+.item-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item-idx{
+  flex:0 0 auto;min-width:46px;height:36px;padding:0 10px;border-radius:999px;
+  background:#173447;color:#fff;font-size:15px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center
+}
+.item-card-top input[data-f="name"]{
+  flex:1 1 220px;min-width:0;width:auto;border:1px solid #c9d5df;border-radius:8px;
+  padding:10px 12px;font-size:16px;min-height:43px;color:#1e293b;background:#fff
+}
+.item-card-top select[data-f="unit"]{
+  flex:0 0 auto;min-width:72px;width:92px;border:1px solid #c9d5df;border-radius:8px;
+  padding:10px 8px;font-size:16px;min-height:43px;color:#1e293b;background:#fff
+}
+.item-card .moves{display:flex;gap:6px;flex:0 0 auto;white-space:nowrap}
+.item-card .moves button{
+  border:1px solid #cfd8e0;background:#fff;border-radius:8px;
+  padding:8px 10px;font-size:16px;font-weight:700;min-width:40px;min-height:40px;color:#1e293b
+}
+.item-card-bottom{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.item-field{display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:600;color:#1e293b}
+.item-field input{
+  min-width:96px;width:110px;border:1px solid #c9d5df;border-radius:8px;
+  padding:10px 12px;font-size:16px;font-weight:700;min-height:43px;color:#1e293b;background:#fff
+}
+.item-readout{display:flex;flex-direction:column;gap:5px;min-width:78px}
+.item-readout .k{font-size:14px;font-weight:600;color:#334155}
+.item-readout .v{font-size:16px;font-weight:700;color:#1e293b;font-variant-numeric:tabular-nums;line-height:43px}
 .profile-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .profile{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
@@ -198,7 +225,11 @@ label.f input,label.f select,label.f textarea{
 .sign .pad{padding:3.2mm 3mm 2.4mm;font-size:8.6pt;line-height:1.9}
 .page-warn{display:none}
 
-@media (max-width:1280px){
+@media (min-width:1280px){
+  .panel{padding:18px 20px 36px}
+  .grid2{gap:14px}
+}
+@media (max-width:1279px){
   .workspace{grid-template-columns:1fr}
   .preview-pane{position:relative;top:0;height:auto;min-height:70vh;overflow:visible}
   .paper-stage{min-height:70vh}
@@ -206,12 +237,18 @@ label.f input,label.f select,label.f textarea{
   .workspace.show-edit .preview-pane{display:none}
   .workspace.show-preview .panel{display:none}
   .grid2,.grid3{grid-template-columns:1fr 1fr}
+  .topbar{align-items:stretch}
+  .brand,.seg,.top-actions{width:100%;margin-left:0}
+  .seg button{flex:1 1 auto}
+  .top-actions .btn{flex:1 1 240px}
 }
 @media (max-width:720px){
   .grid2,.grid3{grid-template-columns:1fr}
   .brand strong{font-size:20px}
   .top-actions{width:100%}
-  .top-actions .btn{flex:1}
+  .top-actions .btn{flex:1 1 100%}
+  .item-card-top input[data-f="name"]{flex:1 1 100%}
+  .item-field input{width:100%;min-width:88px}
 }
 @media print{
   @page{size:A4 portrait;margin:0}
@@ -314,16 +351,7 @@ label.f input,label.f select,label.f textarea{
             <input id="itemSearch" placeholder="搜尋品名…">
             <button type="button" class="btn small" id="btnAdd">＋ 加入品項</button>
           </div>
-          <div class="editor">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th><th>品名</th><th>單位</th><th>原價</th><th>漲價</th><th>差價</th><th>議價</th><th>最終</th><th></th>
-                </tr>
-              </thead>
-              <tbody id="itemRows"></tbody>
-            </table>
-          </div>
+          <div class="editor" id="itemRows"></div>
           <p class="hint" id="itemHint">預設 32 項。少於 34 項時會補空白列，讓左右兩欄維持平衡並盡量維持一頁 A4。</p>
         </div>
       </details>
@@ -362,10 +390,10 @@ label.f input,label.f select,label.f textarea{
     <section class="preview-pane" id="previewPane">
       <div class="zoom-bar" id="zoomBar" role="toolbar" aria-label="預覽縮放">
         <span class="zoom-label">縮放</span>
+        <button type="button" data-zoom="fit" class="on">適合寬度</button>
         <button type="button" data-zoom="0.8">80%</button>
         <button type="button" data-zoom="1">100%</button>
         <button type="button" data-zoom="1.2">120%</button>
-        <button type="button" data-zoom="fit" class="on">符合寬度</button>
       </div>
       <div class="paper-stage" id="paperStage">
         <div class="paper-wrap" id="paperWrap">
@@ -536,21 +564,25 @@ function renderEditor(){
     if (q && !String(item.name).includes(q)) return '';
     const c = calcItem(item, state);
     const unitOpts = UNITS.map(u => `<option ${item.unit===u?'selected':''}>${u}</option>`).join('') + (UNITS.includes(item.unit)?'':`<option selected>${esc(item.unit)}</option>`);
-    return `<tr data-n="${n}">
-      <td>${n+1}</td>
-      <td><input data-f="name" value="${esc(item.name)}"></td>
-      <td><select data-f="unit">${unitOpts}</select></td>
-      <td><input data-f="price" type="number" min="0" step="0.1" value="${esc(item.price)}"></td>
-      <td class="num">${fmtNum(c.up)}</td>
-      <td class="num">${fmtNum(c.diff)}</td>
-      <td><input data-f="neg" type="number" min="0" step="0.1" value="${esc(item.neg)}" placeholder="${fmtNum(c.up)}"></td>
-      <td class="num">${fmtNum(c.unit)}</td>
-      <td class="moves">
-        <button type="button" data-a="up" title="上移">↑</button>
-        <button type="button" data-a="down" title="下移">↓</button>
-        <button type="button" data-a="del" title="刪除">×</button>
-      </td>
-    </tr>`;
+    return `<article class="item-card" data-n="${n}">
+      <div class="item-card-top">
+        <span class="item-idx">#${n+1}</span>
+        <input data-f="name" value="${esc(item.name)}" aria-label="品名 ${n+1}">
+        <select data-f="unit" aria-label="單位 ${n+1}">${unitOpts}</select>
+        <div class="moves">
+          <button type="button" data-a="up" title="上移">↑</button>
+          <button type="button" data-a="down" title="下移">↓</button>
+          <button type="button" data-a="del" title="刪除">×</button>
+        </div>
+      </div>
+      <div class="item-card-bottom">
+        <label class="item-field">原價<input data-f="price" type="number" min="0" step="0.1" value="${esc(item.price)}"></label>
+        <label class="item-field">議價<input data-f="neg" type="number" min="0" step="0.1" value="${esc(item.neg)}" placeholder="${fmtNum(c.up)}"></label>
+        <div class="item-readout"><span class="k">漲價</span><span class="v" data-live="up">${fmtNum(c.up)}</span></div>
+        <div class="item-readout"><span class="k">差價</span><span class="v" data-live="diff">${fmtNum(c.diff)}</span></div>
+        <div class="item-readout"><span class="k">最終單價</span><span class="v" data-live="unit">${fmtNum(c.unit)}</span></div>
+      </div>
+    </article>`;
   }).join('');
 }
 
@@ -672,8 +704,8 @@ function fitPreview(){
   const paper = $('paper');
   if (!stage || !wrap || !paper || !paper.offsetWidth) return;
   wrap.style.transform = 'none';
-  const availW = Math.max(280, stage.clientWidth - 16);
-  const fitScale = availW / paper.offsetWidth;
+  const availW = Math.max(280, stage.clientWidth - 8);
+  const fitScale = Math.max(0.45, availW / paper.offsetWidth);
   const scale = previewZoom === 'fit' ? fitScale : Number(previewZoom);
   wrap.style.transform = `scale(${scale})`;
   wrap.style.width = paper.offsetWidth + 'px';
@@ -746,28 +778,28 @@ $('btnClearNeg').onclick = () => {
 $('itemSearch').addEventListener('input', renderEditor);
 $('itemRows').addEventListener('input', e => {
   const f = e.target.dataset.f; if (!f) return;
-  const n = +e.target.closest('tr').dataset.n;
+  const n = +e.target.closest('[data-n]').dataset.n;
   state.items[n][f] = e.target.value;
   persist(); renderPaper();
   if (f === 'price' || f === 'neg'){
     const c = calcItem(state.items[n], state);
-    const row = e.target.closest('tr');
-    row.children[4].textContent = fmtNum(c.up);
-    row.children[5].textContent = fmtNum(c.diff);
-    row.children[7].textContent = fmtNum(c.unit);
-    if (f === 'price') row.querySelector('[data-f=neg]').placeholder = fmtNum(c.up);
+    const card = e.target.closest('[data-n]');
+    card.querySelector('[data-live=up]').textContent = fmtNum(c.up);
+    card.querySelector('[data-live=diff]').textContent = fmtNum(c.diff);
+    card.querySelector('[data-live=unit]').textContent = fmtNum(c.unit);
+    if (f === 'price') card.querySelector('[data-f=neg]').placeholder = fmtNum(c.up);
   }
 });
 $('itemRows').addEventListener('change', e => {
   if (e.target.dataset.f === 'unit'){
-    const n = +e.target.closest('tr').dataset.n;
+    const n = +e.target.closest('[data-n]').dataset.n;
     state.items[n].unit = e.target.value;
     persist(); renderPaper();
   }
 });
 $('itemRows').addEventListener('click', e => {
   const a = e.target.dataset.a; if (!a) return;
-  const n = +e.target.closest('tr').dataset.n;
+  const n = +e.target.closest('[data-n]').dataset.n;
   if (a === 'del'){
     if (state.items.length === 1) return alert('請保留至少一個品項。');
     state.items.splice(n, 1);
